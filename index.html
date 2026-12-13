@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b1118">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>HR CHAT ✦ Connect Bangladesh</title>
+<style>
+:root{
+  --bg:#0b1118;
+  --bg-2:#101923;
+  --surface:#15202c;
+  --surface-2:#1b2938;
+  --border:rgba(255,255,255,.075);
+  --text:#f1f5f9;
+  --muted:#8798ad;
+  --ocean:#2499c7;
+  --ocean-bright:#38bdf8;
+  --bubble-out:linear-gradient(135deg,#18688a 0%,#238cb5 100%);
+  --bubble-in:#1b2735;
+  --green:#22c55e;
+  --danger:#ef4444;
+  --warn:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  background:#060a0f;color:var(--text);
+  font-family:"Noto Sans Bengali",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  min-height:100vh;display:flex;justify-content:center;
+}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+svg{display:block;flex-shrink:0}
+.hidden{display:none!important}
+
+#appShell{
+  width:100%;max-width:480px;min-height:100vh;background:var(--bg);
+  position:relative;box-shadow:0 0 60px rgba(0,0,0,.85);overflow-x:hidden;
+}
+
+header{
+  position:sticky;top:0;z-index:12;
+  background:rgba(11,17,24,.94);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.header-top{padding:13px 16px 10px;display:flex;align-items:center;justify-content:space-between}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand-icon{
+  width:36px;height:36px;border-radius:12px;
+  background:linear-gradient(135deg,#18688a,#38bdf8);
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;
+  box-shadow:0 4px 14px rgba(56,189,248,.28);
+}
+.brand-title{font-size:18px;font-weight:800;letter-spacing:.4px;color:#fff}
+.brand-sub{font-size:11px;color:var(--ocean-bright);display:flex;align-items:center;gap:5px;margin-top:1px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.dot-wait{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;background:var(--surface);
+  border:1px solid var(--border);color:var(--text);display:grid;place-items:center;
+}
+.icon-btn:active{transform:scale(.92)}
+.my-av-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#1d7599,#38bdf8);
+  color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;
+}
+
+.setup-alert{
+  margin:10px 14px 0;padding:10px 12px;border-radius:12px;
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);
+  color:#fca5a5;font-size:12px;line-height:1.5;
+}
+
+.stories-bar{
+  display:flex;gap:12px;padding:10px 14px 6px;overflow-x:auto;scrollbar-width:none;
+}
+.stories-bar::-webkit-scrollbar{display:none}
+.story-item{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:58px;cursor:pointer}
+.story-ring{
+  padding:2.5px;border-radius:50%;
+  background:linear-gradient(135deg,#38bdf8,#22c55e);
+}
+.story-ring.add{background:var(--surface-2);border:1.5px dashed var(--ocean-bright)}
+.story-ring .av{
+  width:48px;height:48px;border-radius:50%;background:var(--surface);
+  border:2.5px solid var(--bg);display:grid;place-items:center;font-weight:800;font-size:16px;
+}
+.story-name{font-size:11px;color:var(--muted);max-width:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.search-wrap{padding:6px 14px 6px}
+.search-box{
+  display:flex;align-items:center;gap:9px;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;padding:9px 13px;color:var(--muted);
+}
+.search-box input{width:100%;background:none;border:0;outline:none;font-size:13.5px;color:var(--text)}
+
+.chips{display:flex;gap:8px;padding:8px 14px 10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 13px;border-radius:18px;font-size:12.5px;font-weight:600;
+  background:var(--surface);color:var(--muted);border:1px solid var(--border);white-space:nowrap;
+}
+.chip .badge{
+  background:var(--surface-2);color:var(--text);font-size:10.5px;
+  padding:1px 6px;border-radius:10px;font-weight:700;
+}
+.chip.active{background:var(--ocean);color:#fff;border-color:transparent}
+.chip.active .badge{background:rgba(255,255,255,.22);color:#fff}
+
+.page{padding-bottom:84px}
+.chat-row{
+  display:flex;align-items:center;gap:12px;padding:11px 16px;
+  border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:background .15s;
+}
+.chat-row:active{background:rgba(255,255,255,.04)}
+.av-wrap{position:relative;flex-shrink:0}
+.avatar{
+  width:50px;height:50px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;
+}
+.online-dot{
+  position:absolute;bottom:1px;right:1px;width:12px;height:12px;border-radius:50%;
+  background:var(--green);border:2.5px solid var(--bg);
+}
+.online-dot.off{background:#475569}
+.chat-info{flex:1;min-width:0}
+.chat-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.chat-top h3{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-time{font-size:11px;color:var(--muted);flex-shrink:0}
+.chat-bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-preview{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.fab{
+  position:fixed;bottom:84px;right:max(18px, calc(50% - 222px));
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,#1d7599,#38bdf8);color:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 24px rgba(36,153,199,.42);z-index:8;
+}
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;background:rgba(16,25,35,.96);
+  backdrop-filter:blur(16px);border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:7px 6px calc(9px + env(safe-area-inset-bottom));z-index:9;
+}
+.bottom-nav button{
+  color:var(--muted);font-size:11px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px;
+}
+.bottom-nav button .nav-ic{
+  width:42px;height:28px;border-radius:14px;display:grid;place-items:center;transition:.18s;
+}
+.bottom-nav button.active{color:var(--ocean-bright)}
+.bottom-nav button.active .nav-ic{background:rgba(56,189,248,.16);color:var(--ocean-bright)}
+
+.panel{padding:14px 16px}
+.section-lbl{font-size:12px;font-weight:700;color:var(--ocean-bright);margin:12px 0 8px;letter-spacing:.4px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.switch-row:last-child{border-bottom:0}
+.toggle{width:44px;height:24px;border-radius:12px;background:#293548;position:relative;transition:.2s}
+.toggle.on{background:var(--ocean)}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on::after{left:23px}
+
+#chatBox{
+  position:fixed;inset:0;margin:auto;max-width:480px;
+  background:var(--bg);display:none;flex-direction:column;z-index:25;
+}
+.chat-header{
+  background:rgba(16,25,35,.96);backdrop-filter:blur(14px);
+  padding:10px 12px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);
+}
+.chat-header .avatar{width:38px;height:38px;font-size:15px}
+.chat-user{flex:1;min-width:0}
+.chat-user b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-user small{font-size:11.5px;color:var(--muted);display:block}
+.chat-user small.online{color:var(--green)}
+
+#messages{
+  flex:1;padding:14px 12px;overflow-y:auto;
+  background:radial-gradient(circle at top right,rgba(36,153,199,.07),transparent 45%),var(--bg);
+}
+.date-pill{
+  margin:2px auto 14px;width:fit-content;background:var(--surface);
+  color:var(--muted);font-size:11px;padding:4px 12px;border-radius:12px;border:1px solid var(--border);
+}
+.msg-row{display:flex;flex-direction:column;margin-bottom:10px;align-items:flex-start}
+.msg-row.mine{align-items:flex-end}
+.msg{
+  position:relative;background:var(--bubble-in);border:1px solid var(--border);
+  padding:9px 12px 6px;border-radius:18px 18px 18px 4px;
+  max-width:82%;overflow-wrap:anywhere;font-size:14px;line-height:1.45;cursor:pointer;
+}
+.msg-row.mine .msg{
+  background:var(--bubble-out);border-color:rgba(56,189,248,.28);
+  border-radius:18px 18px 4px 18px;color:#fff;
+}
+.sender-tag{font-size:11px;font-weight:700;color:var(--ocean-bright);margin-bottom:3px}
+.reply-quote{
+  background:rgba(0,0,0,.25);border-left:3px solid var(--ocean-bright);
+  padding:5px 8px;border-radius:6px;margin-bottom:6px;font-size:12px;color:#dbeafe;
+}
+.reply-quote b{color:var(--ocean-bright);display:block;font-size:11px;margin-bottom:1px}
+.msg img.chat-img{max-width:100%;border-radius:12px;display:block;margin-bottom:5px;max-height:240px;object-fit:cover}
+
+.voice-msg{display:flex;align-items:center;gap:10px;min-width:185px;padding:2px 0}
+.voice-play{
+  width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);
+  color:#fff;display:grid;place-items:center;font-size:13px;flex-shrink:0;
+}
+.voice-bars{flex:1;height:22px;display:flex;align-items:center;gap:2.5px}
+.voice-bars i{display:block;flex:1;background:rgba(255,255,255,.38);border-radius:2px}
+.voice-bars.playing i{background:#fff}
+
+.msg-meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:10px;color:rgba(255,255,255,.7);margin-top:4px}
+.ticks{font-size:11px;letter-spacing:-1.5px;color:#7dd3fc}
+
+.react-row{display:flex;gap:4px;margin-top:-4px;margin-bottom:4px;padding:0 6px}
+.react-pill{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:12px;padding:2px 7px;font-size:11px;
+}
+
+.reply-bar{
+  background:var(--bg-2);border-top:1px solid var(--border);border-left:4px solid var(--ocean-bright);
+  padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.reply-bar-text{min-width:0;font-size:12px;color:#cbd5e1}
+.reply-bar-text b{color:var(--ocean-bright);display:block}
+.reply-bar-text span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.emoji-bar,.attach-bar{
+  background:var(--bg-2);border-top:1px solid var(--border);
+  padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-around;
+}
+.emoji-bar button{font-size:22px;padding:4px}
+.attach-item{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;padding:4px 12px}
+.attach-item span{
+  width:46px;height:46px;border-radius:50%;background:var(--surface);
+  color:var(--ocean-bright);display:grid;place-items:center;border:1px solid var(--border);
+}
+
+.send-area{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 10px calc(10px + env(safe-area-inset-bottom));
+  background:var(--bg-2);border-top:1px solid var(--border);
+}
+.plus-btn{
+  width:40px;height:40px;border-radius:50%;background:var(--surface);
+  border:1px solid var(--border);color:var(--text);display:grid;place-items:center;flex-shrink:0;
+}
+.input-pill{
+  flex:1;display:flex;align-items:center;gap:6px;
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:4px 12px;
+}
+.input-pill input{flex:1;min-width:0;background:none;border:0;outline:none;padding:7px 2px;font-size:14px}
+.send-btn{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;
+  background:var(--ocean);color:#fff;display:grid;place-items:center;
+}
+.rec-pill{
+  flex:1;background:rgba(239,68,68,.15);border:1px solid var(--danger);
+  border-radius:24px;padding:9px 14px;font-size:13px;color:#fca5a5;
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+.modal{
+  position:fixed;inset:0;background:rgba(4,7,12,.82);backdrop-filter:blur(6px);
+  z-index:40;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal.open{display:flex}
+.modal-card{
+  width:100%;max-width:390px;background:var(--bg-2);border:1px solid var(--border);
+  border-radius:20px;padding:18px;max-height:88vh;overflow-y:auto;
+}
+.modal-card h2{color:var(--ocean-bright);font-size:18px;font-weight:800;margin-bottom:13px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea{
+  width:100%;padding:10px 12px;border-radius:12px;background:var(--surface);
+  border:1px solid var(--border);outline:none;font-size:14px;
+}
+.btn-primary{width:100%;padding:11px;border-radius:12px;font-weight:700;background:var(--ocean);color:#fff}
+.btn-secondary{width:100%;padding:10px;border-radius:12px;font-weight:600;background:var(--surface);color:var(--text);margin-top:8px;border:1px solid var(--border)}
+.btn-danger{width:100%;padding:10px;border-radius:12px;font-weight:700;background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+.user-pick-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 10px;border-radius:12px;background:var(--surface);margin-bottom:6px;cursor:pointer;
+}
+.react-picker{display:flex;justify-content:space-around;padding:8px 4px 12px;margin-bottom:10px;background:var(--surface);border-radius:14px}
+.react-picker button{font-size:23px;padding:4px 8px}
+
+#callModal{
+  position:fixed;inset:0;margin:auto;max-width:480px;
+  background:radial-gradient(circle at top,#13364c,#0b1118 75%);
+  z-index:50;display:none;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:52px 24px 42px;text-align:center;overflow:hidden;
+}
+#remoteVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1}
+#remoteVideo.audio-only{width:2px;height:2px;opacity:.01;pointer-events:none}
+#localVideo{
+  position:absolute;top:18px;right:16px;width:106px;height:148px;border-radius:14px;
+  object-fit:cover;background:#111;border:2px solid rgba(255,255,255,.35);
+  transform:scaleX(-1);z-index:3;display:none;
+}
+.call-info-layer{position:relative;z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.call-avatar{
+  width:104px;height:104px;border-radius:50%;
+  background:linear-gradient(135deg,#18688a,#38bdf8);color:#fff;
+  font-size:38px;font-weight:900;display:grid;place-items:center;
+  box-shadow:0 0 0 14px rgba(56,189,248,.14);margin:20px auto;
+}
+.call-controls{position:relative;z-index:3;display:flex;gap:20px;align-items:center}
+.call-btn{
+  width:54px;height:54px;border-radius:50%;background:rgba(21,32,44,.9);
+  border:1px solid var(--border);color:#fff;display:grid;place-items:center;
+}
+.call-btn.active{background:var(--ocean);color:#fff}
+.call-btn.end{background:var(--danger);width:62px;height:62px;border:none}
+
+#incomingCallModal{
+  position:fixed;inset:0;margin:auto;max-width:480px;
+  background:radial-gradient(circle at top,#13364c,#0b1118 75%);
+  z-index:58;display:none;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:70px 24px 56px;text-align:center;
+}
+@keyframes ringPulse{
+  0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}
+  70%{box-shadow:0 0 0 24px rgba(34,197,94,0)}
+  100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+}
+.ring-avatar{animation:ringPulse 1.5s infinite}
+
+#statusViewer{
+  position:fixed;inset:0;margin:auto;max-width:480px;z-index:55;display:none;
+  flex-direction:column;justify-content:space-between;padding:16px 18px 34px;
+}
+.progress-track{height:3px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.progress-fill{height:100%;width:0%;background:#fff}
+
+#loginScreen{
+  position:fixed;inset:0;background:radial-gradient(circle at top,#123044,#0b1118 70%);
+  z-index:60;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.loginCard{
+  width:100%;max-width:390px;background:var(--bg-2);border:1px solid var(--border);
+  border-radius:22px;padding:24px 20px;
+}
+.loginCard h1{color:var(--ocean-bright);font-size:25px;font-weight:900;margin-bottom:4px}
+.loginCard .tag{font-size:12.5px;color:#93c5fd;margin-bottom:12px;font-weight:600}
+.loginCard p{color:var(--muted);font-size:12.5px;line-height:1.5;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<div id="appShell" class="hidden">
+  <header>
+    <div class="header-top">
+      <div class="brand-wrap">
+        <div class="brand-icon">HR</div>
+        <div>
+          <div class="brand-title">HR CHAT</div>
+          <div class="brand-sub"><span class="dot-live" id="connDot"></span> <span id="connText">Connect Bangladesh</span></div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnOpenGroupTop" title="নতুন গ্রুপ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </button>
+        <button class="icon-btn" id="btnNewStatusQuick" title="স্ট্যাটাস">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <button class="my-av-btn" id="profileBadge">হ</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="setupAlert" class="setup-alert hidden"></div>
+
+  <main class="page">
+    <section id="chatsPage">
+      <div class="stories-bar" id="storiesBar"></div>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" placeholder="নাম বা মেসেজ খুঁজুন...">
+        </div>
+      </div>
+
+      <div class="chips" id="chatFilters">
+        <button class="chip active" data-filter="all">All <span class="badge" id="cntAll">0</span></button>
+        <button class="chip" data-filter="dm">Friends <span class="badge" id="cntDm">0</span></button>
+        <button class="chip" data-filter="groups">Groups <span class="badge" id="cntGrp">0</span></button>
+        <button class="chip" data-filter="archive">Archive <span class="badge" id="cntArch">0</span></button>
+      </div>
+
+      <div id="chatList"></div>
+    </section>
+
+    <section id="statusPage" class="panel hidden">
+      <div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer" id="btnAddStatus">
+        <div class="av-wrap">
+          <div class="avatar" id="myStatusAvatar" style="background:linear-gradient(135deg,#18688a,#38bdf8)">হ</div>
+          <div class="online-dot" style="background:var(--ocean-bright);display:grid;place-items:center;font-size:11px;font-weight:900;width:18px;height:18px">+</div>
+        </div>
+        <div style="flex:1">
+          <h3 style="font-size:15px">আমার স্ট্যাটাস</h3>
+          <p style="font-size:12px;color:var(--muted)" id="myStatusSub">নতুন স্ট্যাটাস শেয়ার করতে ট্যাপ করুন</p>
+        </div>
+      </div>
+      <div class="section-lbl">সবার সাম্প্রতিক স্ট্যাটাস</div>
+      <div id="statusList"></div>
+    </section>
+
+    <section id="callsPage" class="panel hidden">
+      <div class="section-lbl">সাম্প্রতিক কল</div>
+      <div id="callList"></div>
+    </section>
+
+    <section id="settingsPage" class="panel hidden">
+      <div class="card" style="display:flex;align-items:center;gap:14px">
+        <div class="avatar" id="settingsAvatar" style="width:56px;height:56px;font-size:21px;background:linear-gradient(135deg,#18688a,#38bdf8)">হ</div>
+        <div style="flex:1;min-width:0">
+          <h3 id="settingsName" style="font-size:16px">ইউজার</h3>
+          <p id="settingsPhone" style="font-size:12px;color:var(--ocean-bright);margin:2px 0"></p>
+          <p id="settingsAbout" style="font-size:12px;color:var(--muted)"></p>
+        </div>
+        <button class="icon-btn" id="btnEditProfile" title="এডিট">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+      </div>
+
+      <div class="section-lbl">ডাটা ও সেটিংস</div>
+      <div class="card">
+        <div class="switch-row">
+          <span>কম ডাটা খরচ (Low Data Mode)</span>
+          <button class="toggle on" id="toggleLowData"></button>
+        </div>
+        <div class="switch-row">
+          <span>নোটিফিকেশন সাউন্ড</span>
+          <button class="toggle on" id="toggleSound"></button>
+        </div>
+      </div>
+
+      <button class="btn-danger" id="btnLogout" style="margin-top:8px">লগ আউট করুন</button>
+    </section>
+  </main>
+
+  <button class="fab" id="fabBtn" title="নতুন চ্যাট">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+
+  <nav class="bottom-nav">
+    <button class="active" data-page="chats">
+      <div class="nav-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <span>Chats</span>
+    </button>
+    <button data-page="status">
+      <div class="nav-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="14 5"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <span>Status</span>
+    </button>
+    <button data-page="calls">
+      <div class="nav-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <span>Calls</span>
+    </button>
+    <button data-page="settings">
+      <div class="nav-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <span>Settings</span>
+    </button>
+  </nav>
+</div>
+
+<div id="chatBox">
+  <div class="chat-header">
+    <button class="icon-btn" id="btnCloseChat" style="background:none;border:none">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <div class="avatar" id="chatAvatar">H</div>
+    <div class="chat-user">
+      <b id="chatName">চ্যাট</b>
+      <small id="chatSubtitle" class="online">Online</small>
+    </div>
+    <button class="icon-btn" id="btnVoiceCall" title="অডিও কল">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </button>
+    <button class="icon-btn" id="btnVideoCall" title="ভিডিও কল">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    </button>
+    <button class="icon-btn" id="btnToggleArchive" title="Archive / Unarchive">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+    </button>
+  </div>
+
+  <div id="messages"></div>
+
+  <div id="replyBar" class="reply-bar hidden">
+    <div class="reply-bar-text">
+      <b id="replySender">রিপ্লাই</b>
+      <span id="replyPreview"></span>
+    </div>
+    <button id="btnCancelReply" style="color:#94a3b8;font-size:17px;padding:4px">✕</button>
+  </div>
+
+  <div id="emojiBar" class="emoji-bar hidden">
+    <button>😊</button><button>😂</button><button>❤️</button><button>👍</button>
+    <button>🔥</button><button>🙏</button><button>🎉</button><button>😍</button>
+    <button>😎</button><button>😭</button><button>💯</button><button>🇧🇩</button>
+  </div>
+
+  <div id="attachBar" class="attach-bar hidden">
+    <button class="attach-item" id="btnPickImage">
+      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+      ছবি
+    </button>
+    <button class="attach-item" id="btnShareLoc">
+      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      লোকেশন
+    </button>
+    <button class="attach-item" id="btnStartVoice">
+      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></span>
+      ভয়েস নোট
+    </button>
+  </div>
+  <input type="file" id="imageInput" accept="image/*" class="hidden">
+
+  <div class="send-area">
+    <button class="plus-btn" id="btnToggleAttach" title="অ্যাটাচ">+</button>
+    <div class="input-pill" id="textInputPill">
+      <input id="messageInput" placeholder="Message..." autocomplete="off">
+      <button id="btnToggleEmoji" style="color:var(--muted);padding:3px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      </button>
+    </div>
+    <div class="rec-pill hidden" id="recordingPill">
+      <span>🔴 রেকর্ড হচ্ছে... <b id="recTimer">0:00</b></span>
+      <button id="btnCancelRec" style="color:#fff;font-size:12px">বাতিল</button>
+    </div>
+    <button class="send-btn" id="btnSendOrMic" title="পাঠান বা ভয়েস রেকর্ড">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="modal" id="newChatModal">
+  <div class="modal-card">
+    <h2>নতুন চ্যাট / বন্ধু যোগ</h2>
+    <div class="field"><label>বন্ধুর মোবাইল নম্বর</label><input id="newChatPhone" type="tel" placeholder="01XXXXXXXXX" maxlength="16"></div>
+    <div class="field"><label>বন্ধুর নাম</label><input id="newChatName" placeholder="যেমন: তানভীর হাসান" maxlength="30"></div>
+    <button class="btn-primary" id="btnCreateChat" style="margin-bottom:14px">চ্যাট শুরু করুন</button>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="section-lbl" style="margin:4px 0">HR CHAT ইউজাররা</div>
+      <button id="btnRefreshUsers" style="font-size:12px;color:var(--ocean-bright);font-weight:700">🔄 রিফ্রেশ</button>
+    </div>
+    <div id="registeredUsersList" style="max-height:170px;overflow-y:auto"></div>
+    <button class="btn-secondary" data-close="newChatModal">বন্ধ করুন</button>
+  </div>
+</div>
+
+<div class="modal" id="newGroupModal">
+  <div class="modal-card">
+    <h2>নতুন গ্রুপ তৈরি</h2>
+    <div class="field"><label>গ্রুপের নাম</label><input id="newGroupName" placeholder="যেমন: বন্ধু মহল" maxlength="32"></div>
+    <div class="field">
+      <label>সদস্য বেছে নিন</label>
+      <div id="groupMembersPick" style="max-height:160px;overflow-y:auto;background:var(--surface);border-radius:12px;padding:8px"></div>
+    </div>
+    <button class="btn-primary" id="btnCreateGroup">গ্রুপ তৈরি করুন</button>
+    <button class="btn-secondary" data-close="newGroupModal">বাতিল</button>
+  </div>
+</div>
+
+<div class="modal" id="statusModal">
+  <div class="modal-card">
+    <h2>নতুন স্ট্যাটাস দিন</h2>
+    <div class="field"><label>আপনার মনের কথা লিখুন</label><textarea id="statusTextInput" rows="3" placeholder="আজ কেমন যাচ্ছে?" maxlength="140"></textarea></div>
+    <div class="field">
+      <label>ব্যাকগ্রাউন্ড কালার</label>
+      <div style="display:flex;gap:10px" id="statusColorPick">
+        <button data-bg="linear-gradient(135deg,#0f4c75,#3282b8)" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0f4c75,#3282b8);border:2px solid #fff"></button>
+        <button data-bg="linear-gradient(135deg,#065f46,#0284c7)" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#065f46,#0284c7)"></button>
+        <button data-bg="linear-gradient(135deg,#3730a3,#7c3aed)" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3730a3,#7c3aed)"></button>
+        <button data-bg="linear-gradient(135deg,#9f1239,#ea580c)" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#9f1239,#ea580c)"></button>
+      </div>
+    </div>
+    <button class="btn-primary" id="btnPostStatus">শেয়ার করুন</button>
+    <button class="btn-secondary" data-close="statusModal">বাতিল</button>
+  </div>
+</div>
+
+<div class="modal" id="profileModal">
+  <div class="modal-card">
+    <h2>প্রোফাইল এডিট</h2>
+    <div class="field"><label>আপনার নাম</label><input id="editNameInput" maxlength="30"></div>
+    <div class="field"><label>About / স্ট্যাটাস</label><input id="editAboutInput" maxlength="60"></div>
+    <button class="btn-primary" id="btnSaveProfile">সেভ করুন</button>
+    <button class="btn-secondary" data-close="profileModal">বাতিল</button>
+  </div>
+</div>
+
+<div class="modal" id="msgActionModal">
+  <div class="modal-card">
+    <h2>মেসেজ অপশন</h2>
+    <div class="react-picker" id="reactPicker">
+      <button>❤️</button><button>👍</button><button>😂</button><button>🔥</button><button>😮</button>
+    </div>
+    <button class="btn-primary" id="btnMsgReply" style="margin-bottom:8px">রিপ্লাই দিন</button>
+    <button class="btn-danger hidden" id="btnMsgDelete">মেসেজ ডিলিট করুন</button>
+    <button class="btn-secondary" data-close="msgActionModal">বাতিল</button>
+  </div>
+</div>
+
+<div id="callModal">
+  <video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay playsinline muted></video>
+  <div class="call-info-layer" id="callInfoLayer">
+    <p id="callTypeLabel" style="color:var(--ocean-bright);font-size:12px;letter-spacing:1.2px">HR ভয়েস কল</p>
+    <div class="call-avatar" id="callAvatar">H</div>
+    <h2 id="callContactName" style="font-size:23px;margin-bottom:6px">নাম</h2>
+    <p id="callStatusText" style="color:var(--muted);font-size:14px">সংযোগ হচ্ছে...</p>
+  </div>
+  <div class="call-controls">
+    <button class="call-btn" id="btnCallMute" title="মিউট">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+    </button>
+    <button class="call-btn end" id="btnCallEnd" title="কল কাটুন">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg>
+    </button>
+    <button class="call-btn" id="btnCallCam" title="ক্যামেরা">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="incomingCallModal">
+  <div>
+    <p id="incCallType" style="color:var(--green);font-size:13px;letter-spacing:1px;font-weight:700">ইনকামিং কল...</p>
+    <div class="call-avatar ring-avatar" id="incCallAvatar">H</div>
+    <h2 id="incCallName" style="font-size:25px;margin-bottom:8px">বন্ধু</h2>
+    <p style="color:var(--muted);font-size:14px">আপনাকে কল করছেন</p>
+  </div>
+  <div class="call-controls" style="gap:46px">
+    <button class="call-btn end" id="btnIncReject" title="কাটুন">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg>
+    </button>
+    <button class="call-btn" id="btnIncAccept" title="ধরুন" style="background:var(--green);color:#041209;width:64px;height:64px;border:none">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="statusViewer">
+  <div>
+    <div class="progress-track"><div class="progress-fill" id="statusProgress"></div></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="avatar" id="viewerAvatar" style="width:40px;height:40px;font-size:15px">H</div>
+      <div style="flex:1">
+        <b id="viewerName" style="font-size:15px">নাম</b>
+        <small id="viewerTime" style="display:block;color:rgba(255,255,255,.78);font-size:11px">এইমাত্র</small>
+      </div>
+      <button id="btnCloseViewer" style="font-size:22px;color:#fff;padding:6px">✕</button>
+    </div>
+  </div>
+  <div id="viewerText" style="font-size:22px;font-weight:700;text-align:center;line-height:1.45;padding:20px"></div>
+  <div style="text-align:center;font-size:12px;color:rgba(255,255,255,.72)">বন্ধ করতে ✕ ট্যাপ করুন</div>
+</div>
+
+<div id="loginScreen">
+  <div class="loginCard">
+    <h1>HR CHAT 🇧🇩</h1>
+    <div class="tag">Connect Bangladesh • সহজ ও দ্রুত মেসেজিং</div>
+    <p>আপনার নাম, মোবাইল নম্বর ও একটি ৪-সংখ্যার গোপন পিন (PIN) দিয়ে লগইন করুন—কম ডাটায় দ্রুত চ্যাট, ভয়েস ও কল চলবে।</p>
+    <form id="loginForm">
+      <div class="field"><label for="userName">আপনার নাম</label><input id="userName" placeholder="যেমন: হৃদয় রহমান" required maxlength="30"></div>
+      <div class="field"><label for="phoneNumber">মোবাইল নম্বর</label><input id="phoneNumber" type="tel" placeholder="01XXXXXXXXX" required maxlength="16"></div>
+      <div class="field"><label for="userPin">৪-সংখ্যার সিকিউরিটি পিন (PIN)</label><input id="userPin" type="password" inputmode="numeric" placeholder="যেমন: 1234" required minlength="4" maxlength="6"></div>
+      <button class="btn-primary" type="submit" style="margin-top:6px">প্রবেশ করুন</button>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+// @ts-nocheck
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc,
+  query, where, orderBy, limit, onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBW_SYCp-AWrGaJ7LGQ9ox8kDBsayyfvmI",
+  authDomain: "hr-chat-12ba2.firebaseapp.com",
+  projectId: "hr-chat-12ba2",
+  storageBucket: "hr-chat-12ba2.firebasestorage.app",
+  messagingSenderId: "1031465915495",
+  appId: "1:1031465915495:web:f731995c640d78e884f0c2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const RTC_CONFIG = {
+  iceServers: [
+    { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }
+  ]
+};
+
+const LOCAL_KEY = "hr_chat_user_v1";
+const ARCH_KEY = "hr_chat_archived_v1";
+const GLOBAL_ROOM_ID = "hr_bangladesh_global";
+const AV_GRADS = [
+  "linear-gradient(135deg,#0ea5e9,#2563eb)",
+  "linear-gradient(135deg,#10b981,#0d9488)",
+  "linear-gradient(135deg,#6366f1,#8b5cf6)",
+  "linear-gradient(135deg,#f59e0b,#d97706)",
+  "linear-gradient(135deg,#ec4899,#db2777)"
+];
+const SVG_SEND = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+const SVG_MIC = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>`;
+
+/** @type {any} */
+let currentUser = loadJSON(LOCAL_KEY, null);
+let settings = { sound:true, lowData:true, ...loadJSON("hr_settings_v1", {}) };
+let archivedIds = new Set(loadJSON(ARCH_KEY, []));
+/** @type {any[]} */
+let callHistory = loadJSON("hr_calls_v1", []);
+
+/** @type {any[]} */
+let allUsers = [];
+/** @type {any} */
+let globalChatDoc = null;
+/** @type {any[]} */
+let myChatsList = [];
+/** @type {any[]} */
+let liveMessages = [];
+/** @type {any[]} */
+let liveStatuses = [];
+
+/** @type {string|null} */
+let activeChatId = null;
+let currentFilter = "all";
+/** @type {any} */
+let replyContext = null;
+/** @type {any} */
+let selectedMsg = null;
+let selectedStatusColor = "linear-gradient(135deg,#0f4c75,#3282b8)";
+let firebaseReady = false;
+/** @type {any} */
+let statusTimer = null;
+/** @type {any} */
+let heartbeatTimer = null;
+
+/** @type {any} */
+let recInterval = null;
+let recSeconds = 0;
+/** @type {any} */
+let mediaRecorder = null;
+/** @type {any[]} */
+let audioChunks = [];
+/** @type {any} */
+let activeAudioEl = null;
+
+/** @type {any} */
+let pc = null;
+/** @type {any} */
+let localStream = null;
+/** @type {any} */
+let remoteStream = null;
+/** @type {any} */
+let activeCallDocRef = null;
+/** @type {any} */
+let incomingCallDocRef = null;
+/** @type {any} */
+let incomingOfferData = null;
+/** @type {any} */
+let unsubCallDoc = null;
+/** @type {any} */
+let unsubCandidates = null;
+/** @type {any} */
+let unsubIncomingCalls = null;
+/** @type {any} */
+let ringtoneTimer = null;
+/** @type {any} */
+let callTimer = null;
+let isMicMuted = false;
+let isCamOff = false;
+
+/** @type {any} */
+let unsubGlobal = null;
+/** @type {any} */
+let unsubChats = null;
+/** @type {any} */
+let unsubUsers = null;
+/** @type {any} */
+let unsubStatuses = null;
+/** @type {any} */
+let unsubMessages = null;
+
+/**
+ * @param {string} k
+ * @param {any} fallback
+ */
+function loadJSON(k, fallback){
+  try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; }
+}
+/**
+ * @param {string} k
+ * @param {any} val
+ */
+function saveJSON(k, val){
+  if(val === null) localStorage.removeItem(k);
+  else localStorage.setItem(k, JSON.stringify(val));
+}
+/** @param {string} str */
+function simpleHash(str){
+  let h = 5381;
+  for(let i=0;i<str.length;i++) h = ((h << 5) + h) + str.charCodeAt(i);
+  return String(h >>> 0);
+}
+/** @param {string} raw */
+function normalizePhone(raw){
+  let p = String(raw || "").replace(/[^\d+]/g, "");
+  if(/^01\d{9}$/.test(p)) p = "+880" + p.slice(1);
+  else if(/^1\d{9}$/.test(p)) p = "+880" + p;
+  else if(/^8801\d{9}$/.test(p)) p = "+" + p;
+  return p;
+}
+/** @param {string} seed */
+function pickGrad(seed){
+  let s = 0; for(let i=0;i<seed.length;i++) s += seed.charCodeAt(i);
+  return AV_GRADS[s % AV_GRADS.length];
+}
+function nowTime(){
+  return new Date().toLocaleTimeString("bn-BD", { hour:"2-digit", minute:"2-digit" });
+}
+/** @param {any} u */
+function isUserOnline(u){
+  return Boolean(u && u.online && (Date.now() - (u.updatedAtMs || 0) < 180000));
+}
+
+/**
+ * @param {boolean} ok
+ * @param {string} msg
+ */
+function setConnStatus(ok, msg){
+  firebaseReady = ok;
+  const dot = document.getElementById("connDot");
+  const txt = document.getElementById("connText");
+  if(dot) dot.className = ok ? "dot-live" : "dot-live dot-wait";
+  if(txt) txt.textContent = msg;
+}
+/** @param {string} reason */
+function showSetupHelp(reason){
+  const box = document.getElementById("setupAlert");
+  if(!box) return;
+  box.classList.remove("hidden");
+  box.textContent = "Firebase সেটআপ প্রয়োজন: " + reason + " — Firebase Console থেকে Anonymous Authentication ও Firestore Rules চালু করুন।";
+}
+
+function playPing(){
+  if(!settings.sound) return;
+  try{
+    const AudioCtx = window.AudioContext || /** @type {any} */ (window).webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(940, ctx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.05, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.15);
+  }catch(e){}
+}
+function startRingtone(){
+  stopRingtone();
+  const beep = () => {
+    try{
+      const AudioCtx = window.AudioContext || /** @type {any} */ (window).webkitAudioContext;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(460, ctx.currentTime);
+      osc.frequency.setValueAtTime(540, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.46);
+    }catch(e){}
+  };
+  beep();
+  ringtoneTimer = setInterval(beep, 1400);
+}
+function stopRingtone(){ if(ringtoneTimer){ clearInterval(ringtoneTimer); ringtoneTimer = null; } }
+
+/** @param {boolean} isOnline */
+async function updatePresence(isOnline){
+  if(!currentUser || !firebaseReady) return;
+  try{
+    await setDoc(doc(db, "users", currentUser.phone), {
+      online: isOnline,
+      updatedAtMs: Date.now()
+    }, { merge: true });
+  }catch(e){}
+}
+document.addEventListener("visibilitychange", () => {
+  if(currentUser) updatePresence(!document.hidden);
+});
+
+async function startAppSession(){
+  const loginScreen = document.getElementById("loginScreen");
+  const appShell = document.getElementById("appShell");
+  if(!currentUser || !currentUser.name || !currentUser.phone){
+    if(loginScreen) loginScreen.style.display = "flex";
+    if(appShell) appShell.classList.add("hidden");
+    return;
+  }
+  if(loginScreen) loginScreen.style.display = "none";
+  if(appShell) appShell.classList.remove("hidden");
+  updateProfileUI();
+  renderCalls();
+
+  setConnStatus(false, "সার্ভারে যুক্ত হচ্ছে...");
+  try{
+    if(!auth.currentUser) await signInAnonymously(auth);
+  }catch(/** @type {any} */ authErr){
+    if(authErr?.code === "auth/operation-not-allowed" || authErr?.code === "auth/admin-restricted-operation"){
+      setConnStatus(false, "Anonymous Auth বন্ধ");
+      showSetupHelp("Authentication → Anonymous চালু করুন");
+      return;
+    }
+  }
+
+  try{
+    const userRef = doc(db, "users", currentUser.phone);
+    await setDoc(userRef, {
+      name: currentUser.name,
+      phone: currentUser.phone,
+      about: currentUser.about || "HR CHAT • Connect Bangladesh",
+      pinHash: currentUser.pinHash || "",
+      online: true,
+      updatedAtMs: Date.now()
+    }, { merge: true });
+
+    const gRef = doc(db, "chats", GLOBAL_ROOM_ID);
+    const gSnap = await getDoc(gRef);
+    if(!gSnap.exists()){
+      await setDoc(gRef, {
+        id: GLOBAL_ROOM_ID,
+        name: "Connect Bangladesh 🇧🇩",
+        isGroup: true,
+        pinned: true,
+        members: [],
+        lastMessage: "HR CHAT-এ সবাইকে স্বাগতম!",
+        lastTime: nowTime(),
+        updatedAtMs: Date.now()
+      });
+    }
+    setConnStatus(true, "Connect Bangladesh • Online");
+    document.getElementById("setupAlert")?.classList.add("hidden");
+    attachLiveListeners();
+
+    clearInterval(heartbeatTimer);
+    heartbeatTimer = setInterval(() => { if(!document.hidden) updatePresence(true); }, 60000);
+  }catch(/** @type {any} */ err){
+    setConnStatus(false, "Firestore পারমিশন নেই");
+    showSetupHelp(err?.code || err?.message || "Error");
+  }
+}
+
+document.getElementById("loginForm")?.addEventListener("submit", /** @param {SubmitEvent} e */ async e => {
+  e.preventDefault();
+  const name = (/** @type {HTMLInputElement} */ (document.getElementById("userName"))).value.trim();
+  const phone = normalizePhone((/** @type {HTMLInputElement} */ (document.getElementById("phoneNumber"))).value.trim());
+  const pin = (/** @type {HTMLInputElement} */ (document.getElementById("userPin"))).value.trim();
+  if(!name || phone.length < 6 || pin.length < 4){
+    alert("সঠিক নাম, মোবাইল নম্বর এবং কমপক্ষে ৪-সংখ্যার পিন দিন।");
+    return;
+  }
+  const pinHash = simpleHash(phone + ":" + pin);
+  try{
+    if(!auth.currentUser) await signInAnonymously(auth).catch(()=>{});
+    const snap = await getDoc(doc(db, "users", phone));
+    if(snap.exists() && snap.data().pinHash && snap.data().pinHash !== pinHash){
+      alert("এই মোবাইল নম্বরের পিনটি সঠিক নয়! দয়া করে সঠিক পিন দিন।");
+      return;
+    }
+  }catch(err){}
+
+  currentUser = { name, phone, pinHash, about:"HR CHAT • Connect Bangladesh" };
+  saveJSON(LOCAL_KEY, currentUser);
+  startAppSession();
+});
+
+function detachListeners(){
+  clearInterval(heartbeatTimer);
+  [unsubGlobal, unsubChats, unsubUsers, unsubStatuses, unsubMessages, unsubIncomingCalls].forEach(/** @param {any} fn */ fn => { if(fn) fn(); });
+  unsubGlobal = unsubChats = unsubUsers = unsubStatuses = unsubMessages = unsubIncomingCalls = null;
+}
+
+function attachLiveListeners(){
+  detachListeners();
+
+  unsubGlobal = onSnapshot(doc(db, "chats", GLOBAL_ROOM_ID), /** @param {any} snap */ snap => {
+    globalChatDoc = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+    renderChats();
+  });
+
+  unsubChats = onSnapshot(
+    query(collection(db, "chats"), where("members", "array-contains", currentUser.phone)),
+    /** @param {any} snap */ snap => {
+      myChatsList = snap.docs.map(/** @param {any} d */ d => ({ id: d.id, ...d.data() }));
+      renderChats();
+    }
+  );
+
+  unsubUsers = onSnapshot(
+    query(collection(db, "users"), limit(40)),
+    /** @param {any} snap */ snap => {
+      allUsers = snap.docs.map(/** @param {any} d */ d => d.data()).filter(/** @param {any} u */ u => u.phone !== currentUser.phone);
+      renderStoriesBar();
+      renderRegisteredUsers();
+      renderChats();
+      updateActiveChatOnlineHeader();
+    }
+  );
+
+  unsubStatuses = onSnapshot(
+    query(collection(db, "statuses"), orderBy("createdAtMs", "desc"), limit(25)),
+    /** @param {any} snap */ snap => {
+      liveStatuses = snap.docs.map(/** @param {any} d */ d => ({ id: d.id, ...d.data() }));
+      renderStatuses();
+      renderStoriesBar();
+    }
+  );
+
+  listenForIncomingCalls();
+}
+
+function updateProfileUI(){
+  const ini = (currentUser.name.trim()[0] || "হ").toUpperCase();
+  const pb = document.getElementById("profileBadge");
+  const ms = document.getElementById("myStatusAvatar");
+  const sa = document.getElementById("settingsAvatar");
+  const sn = document.getElementById("settingsName");
+  const sp = document.getElementById("settingsPhone");
+  const sab = document.getElementById("settingsAbout");
+  if(pb) pb.textContent = ini;
+  if(ms) ms.textContent = ini;
+  if(sa) sa.textContent = ini;
+  if(sn) sn.textContent = currentUser.name;
+  if(sp) sp.textContent = currentUser.phone;
+  if(sab) sab.textContent = currentUser.about || "";
+  document.getElementById("toggleSound")?.classList.toggle("on", settings.sound);
+  document.getElementById("toggleLowData")?.classList.toggle("on", settings.lowData);
+}
+
+/** @param {string} page */
+function switchPage(page){
+  document.querySelectorAll("main section").forEach(/** @param {any} s */ s => s.classList.add("hidden"));
+  document.getElementById(page + "Page")?.classList.remove("hidden");
+  document.querySelectorAll(".bottom-nav button").forEach(/** @param {any} b */ b => b.classList.toggle("active", b.dataset.page === page));
+  document.getElementById("fabBtn")?.classList.toggle("hidden", page !== "chats");
+}
+document.querySelectorAll(".bottom-nav button").forEach(/** @param {any} btn */ btn => {
+  btn.addEventListener("click", () => switchPage(btn.dataset.page));
+});
+document.getElementById("profileBadge")?.addEventListener("click", () => switchPage("settings"));
+
+function renderStoriesBar(){
+  const bar = document.getElementById("storiesBar");
+  if(!bar) return;
+  bar.innerHTML = "";
+
+  const addItem = document.createElement("div");
+  addItem.className = "story-item";
+  addItem.innerHTML = `<div class="story-ring add"><div class="av">+</div></div><div class="story-name">Your Story</div>`;
+  addItem.addEventListener("click", () => document.getElementById("statusModal")?.classList.add("open"));
+  bar.appendChild(addItem);
+
+  const seenPhones = new Set();
+  liveStatuses.forEach(/** @param {any} st */ st => {
+    if(seenPhones.has(st.phone)) return;
+    seenPhones.add(st.phone);
+    const el = document.createElement("div");
+    el.className = "story-item";
+    const ring = document.createElement("div");
+    ring.className = "story-ring";
+    const av = document.createElement("div");
+    av.className = "av";
+    av.style.background = pickGrad(st.name || "S");
+    av.textContent = (st.name?.[0] || "S").toUpperCase();
+    ring.appendChild(av);
+    const nm = document.createElement("div");
+    nm.className = "story-name";
+    nm.textContent = st.phone === currentUser.phone ? "আপনি" : st.name.split(" ")[0];
+    el.append(ring, nm);
+    el.addEventListener("click", () => viewStatus(st));
+    bar.appendChild(el);
+  });
+
+  allUsers.slice(0, 10).forEach(/** @param {any} u */ u => {
+    if(seenPhones.has(u.phone)) return;
+    seenPhones.add(u.phone);
+    const el = document.createElement("div");
+    el.className = "story-item";
+    const ring = document.createElement("div");
+    ring.className = "story-ring";
+    if(!isUserOnline(u)) ring.style.background = "#293548";
+    const av = document.createElement("div");
+    av.className = "av";
+    av.style.background = pickGrad(u.name || "U");
+    av.textContent = (u.name?.[0] || "U").toUpperCase();
+    ring.appendChild(av);
+    const nm = document.createElement("div");
+    nm.className = "story-name";
+    nm.textContent = u.name.split(" ")[0];
+    el.append(ring, nm);
+    el.addEventListener("click", () => startDM(u.phone, u.name));
+    bar.appendChild(el);
+  });
+}
+
+/** @param {any} chat */
+function getChatDisplayName(chat){
+  if(chat.isGroup) return chat.name || "গ্রুপ চ্যাট";
+  const other = (chat.members || []).find(/** @param {string} p */ p => p !== currentUser.phone) || currentUser.phone;
+  const userObj = allUsers.find(/** @param {any} u */ u => u.phone === other);
+  return (userObj && userObj.name) || (chat.memberNames && chat.memberNames[other]) || other;
+}
+function getCombinedChats(){
+  const map = new Map();
+  if(globalChatDoc) map.set(globalChatDoc.id, globalChatDoc);
+  myChatsList.forEach(/** @param {any} c */ c => map.set(c.id, c));
+  return [...map.values()].sort(/** @param {any} a @param {any} b */ (a, b) => {
+    if(a.pinned && !b.pinned) return -1;
+    if(!a.pinned && b.pinned) return 1;
+    return (b.updatedAtMs || 0) - (a.updatedAtMs || 0);
+  });
+}
+
+function renderChats(){
+  const list = document.getElementById("chatList");
+  const searchEl = /** @type {HTMLInputElement|null} */ (document.getElementById("searchInput"));
+  if(!list || !searchEl) return;
+  const q = searchEl.value.trim().toLowerCase();
+  const all = getCombinedChats();
+
+  const nonArch = all.filter(/** @param {any} c */ c => !archivedIds.has(c.id));
+  const cntAll = document.getElementById("cntAll");
+  const cntDm = document.getElementById("cntDm");
+  const cntGrp = document.getElementById("cntGrp");
+  const cntArch = document.getElementById("cntArch");
+  if(cntAll) cntAll.textContent = String(nonArch.length);
+  if(cntDm) cntDm.textContent = String(nonArch.filter(/** @param {any} c */ c => !c.isGroup).length);
+  if(cntGrp) cntGrp.textContent = String(nonArch.filter(/** @param {any} c */ c => c.isGroup).length);
+  if(cntArch) cntArch.textContent = String(all.filter(/** @param {any} c */ c => archivedIds.has(c.id)).length);
+
+  const filtered = all.filter(/** @param {any} c */ c => {
+    const isArch = archivedIds.has(c.id);
+    if(currentFilter === "archive"){ if(!isArch) return false; }
+    else {
+      if(isArch) return false;
+      if(currentFilter === "groups" && !c.isGroup) return false;
+      if(currentFilter === "dm" && c.isGroup) return false;
+    }
+    if(!q) return true;
+    return getChatDisplayName(c).toLowerCase().includes(q) || (c.lastMessage || "").toLowerCase().includes(q);
+  });
+
+  list.innerHTML = "";
+  if(!filtered.length){
+    list.innerHTML = `<div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:13.5px">কোনো চ্যাট নেই। ＋ বাটনে ট্যাপ করে বন্ধুকে যোগ করুন!</div>`;
+    return;
+  }
+
+  filtered.forEach(/** @param {any} chat */ chat => {
+    const title = getChatDisplayName(chat);
+    const otherPhone = !chat.isGroup ? (chat.members || []).find(/** @param {string} p */ p => p !== currentUser.phone) : null;
+    const friendObj = otherPhone ? allUsers.find(/** @param {any} u */ u => u.phone === otherPhone) : null;
+    const online = chat.isGroup || isUserOnline(friendObj);
+
+    const row = document.createElement("div");
+    row.className = "chat-row";
+
+    const avWrap = document.createElement("div");
+    avWrap.className = "av-wrap";
+    const av = document.createElement("div");
+    av.className = "avatar";
+    av.style.background = pickGrad(title);
+    av.textContent = chat.isGroup ? "গ্রু" : (title[0] || "H").toUpperCase();
+    const dot = document.createElement("div");
+    dot.className = "online-dot" + (online ? "" : " off");
+    avWrap.append(av, dot);
+
+    const info = document.createElement("div");
+    info.className = "chat-info";
+    const top = document.createElement("div");
+    top.className = "chat-top";
+    const h3 = document.createElement("h3");
+    h3.textContent = (chat.pinned ? "📌 " : "") + title;
+    const tm = document.createElement("span");
+    tm.className = "chat-time";
+    tm.textContent = chat.lastTime || "";
+    top.append(h3, tm);
+
+    const bot = document.createElement("div");
+    bot.className = "chat-bot";
+    const prev = document.createElement("p");
+    prev.className = "chat-preview";
+    prev.textContent = chat.lastMessage || "কথা শুরু করতে ট্যাপ করুন";
+    bot.appendChild(prev);
+
+    info.append(top, bot);
+    row.append(avWrap, info);
+    row.addEventListener("click", () => openChat(chat.id));
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("searchInput")?.addEventListener("input", renderChats);
+document.querySelectorAll("#chatFilters .chip").forEach(/** @param {any} chip */ chip => {
+  chip.addEventListener("click", () => {
+    currentFilter = chip.dataset.filter || "all";
+    document.querySelectorAll("#chatFilters .chip").forEach(/** @param {any} c */ c => c.classList.toggle("active", c === chip));
+    renderChats();
+  });
+});
+
+function updateActiveChatOnlineHeader(){
+  if(!activeChatId) return;
+  const chat = getCombinedChats().find(/** @param {any} c */ c => c.id === activeChatId);
+  if(!chat) return;
+  const subEl = document.getElementById("chatSubtitle");
+  if(!subEl) return;
+  if(chat.isGroup){
+    subEl.textContent = chat.id === GLOBAL_ROOM_ID ? "সবার জন্য ওপেন রুম • Bangladesh" : `${(chat.members || []).length} জন সদস্য`;
+    subEl.className = "online";
+  } else {
+    const other = (chat.members || []).find(/** @param {string} p */ p => p !== currentUser.phone);
+    const friend = allUsers.find(/** @param {any} u */ u => u.phone === other);
+    if(isUserOnline(friend)){
+      subEl.textContent = "Online";
+      subEl.className = "online";
+    } else {
+      subEl.textContent = friend?.updatedAtMs
+        ? "Last seen " + new Date(friend.updatedAtMs).toLocaleTimeString("bn-BD", { hour:"2-digit", minute:"2-digit" })
+        : "Offline";
+      subEl.className = "";
+    }
+  }
+}
+
+/** @param {string} chatId */
+function openChat(chatId){
+  activeChatId = chatId;
+  liveMessages = [];
+  const chat = getCombinedChats().find(/** @param {any} c */ c => c.id === chatId);
+  const title = chat ? getChatDisplayName(chat) : "চ্যাট";
+
+  const av = document.getElementById("chatAvatar");
+  if(av){
+    av.textContent = chat && chat.isGroup ? "গ্রু" : (title[0] || "H").toUpperCase();
+    av.style.background = pickGrad(title);
+  }
+  const chatNameEl = document.getElementById("chatName");
+  if(chatNameEl) chatNameEl.textContent = title;
+  updateActiveChatOnlineHeader();
+
+  const isDM = chat && !chat.isGroup;
+  document.getElementById("btnVoiceCall")?.classList.toggle("hidden", !isDM);
+  document.getElementById("btnVideoCall")?.classList.toggle("hidden", !isDM);
+
+  cancelReply();
+  const chatBox = document.getElementById("chatBox");
+  if(chatBox) chatBox.style.display = "flex";
+  document.getElementById("messageInput")?.focus();
+
+  if(unsubMessages) unsubMessages();
+  unsubMessages = onSnapshot(
+    query(collection(db, "chats", chatId, "messages"), orderBy("createdAtMs", "desc"), limit(60)),
+    /** @param {any} snap */ snap => {
+      const prevLen = liveMessages.length;
+      liveMessages = snap.docs.map(/** @param {any} d */ d => ({ id: d.id, ...d.data() })).reverse();
+      renderMessages();
+      if(liveMessages.length > prevLen && prevLen > 0){
+        const newest = liveMessages[liveMessages.length - 1];
+        if(newest.senderPhone !== currentUser.phone) playPing();
+      }
+    }
+  );
+}
+
+function closeChat(){
+  if(unsubMessages){ unsubMessages(); unsubMessages = null; }
+  liveMessages = [];
+  const chatBox = document.getElementById("chatBox");
+  if(chatBox) chatBox.style.display = "none";
+  document.getElementById("emojiBar")?.classList.add("hidden");
+  document.getElementById("attachBar")?.classList.add("hidden");
+  stopVoiceRecording(false);
+  activeChatId = null;
+}
+document.getElementById("btnCloseChat")?.addEventListener("click", closeChat);
+document.getElementById("btnToggleArchive")?.addEventListener("click", () => {
+  if(!activeChatId) return;
+  if(archivedIds.has(activeChatId)) archivedIds.delete(activeChatId);
+  else archivedIds.add(activeChatId);
+  saveJSON(ARCH_KEY, [...archivedIds]);
+  renderChats();
+  closeChat();
+});
+
+function renderMessages(){
+  const box = document.getElementById("messages");
+  if(!box) return;
+  box.innerHTML = "";
+  const chat = getCombinedChats().find(/** @param {any} c */ c => c.id === activeChatId);
+  const isGroup = chat ? chat.isGroup : false;
+
+  const pill = document.createElement("div");
+  pill.className = "date-pill";
+  pill.textContent = "HR CHAT • Connect Bangladesh";
+  box.appendChild(pill);
+
+  liveMessages.forEach(/** @param {any} m */ m => {
+    const isMine = m.senderPhone === currentUser.phone;
+    const row = document.createElement("div");
+    row.className = "msg-row" + (isMine ? " mine" : "");
+
+    const bubble = document.createElement("div");
+    bubble.className = "msg";
+    bubble.addEventListener("click", () => openMsgOptions(m));
+
+    if(isGroup && !isMine){
+      const st = document.createElement("div");
+      st.className = "sender-tag";
+      st.textContent = m.senderName || m.senderPhone;
+      bubble.appendChild(st);
+    }
+
+    if(m.replyTo){
+      const rq = document.createElement("div");
+      rq.className = "reply-quote";
+      const rb = document.createElement("b");
+      rb.textContent = m.replyTo.sender;
+      const rs = document.createElement("span");
+      rs.textContent = m.replyTo.text;
+      rq.append(rb, rs);
+      bubble.appendChild(rq);
+    }
+
+    if(m.type === "image" && m.mediaUrl){
+      const img = document.createElement("img");
+      img.className = "chat-img";
+      img.src = m.mediaUrl;
+      img.alt = "ছবি";
+      bubble.appendChild(img);
+    } else if(m.type === "voice"){
+      const vm = document.createElement("div");
+      vm.className = "voice-msg";
+      const playBtn = document.createElement("button");
+      playBtn.className = "voice-play";
+      playBtn.textContent = "▶";
+      const bars = document.createElement("div");
+      bars.className = "voice-bars";
+      [8,15,20,11,18,13,21,9,16,12,18,10].forEach(/** @param {number} h */ h => {
+        const bar = document.createElement("i");
+        bar.style.height = h + "px";
+        bars.appendChild(bar);
+      });
+      const dur = document.createElement("span");
+      dur.style.fontSize = "11px";
+      dur.textContent = m.duration || "0:03";
+      playBtn.addEventListener("click", /** @param {MouseEvent} e */ e => {
+        e.stopPropagation();
+        if(m.audioUrl){
+          if(activeAudioEl){ activeAudioEl.pause(); activeAudioEl = null; }
+          const audio = new Audio(m.audioUrl);
+          activeAudioEl = audio;
+          playBtn.textContent = "⏸";
+          bars.classList.add("playing");
+          audio.onended = () => { playBtn.textContent = "▶"; bars.classList.remove("playing"); activeAudioEl = null; };
+          audio.play().catch(()=>{ playBtn.textContent = "▶"; bars.classList.remove("playing"); });
+        }
+      });
+      vm.append(playBtn, bars, dur);
+      bubble.appendChild(vm);
+    } else {
+      const txt = document.createElement("div");
+      txt.textContent = m.text;
+      bubble.appendChild(txt);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "msg-meta";
+    const t = document.createElement("span");
+    t.textContent = m.time || "";
+    meta.appendChild(t);
+    if(isMine){
+      const ticks = document.createElement("span");
+      ticks.className = "ticks";
+      ticks.textContent = "✓✓";
+      meta.appendChild(ticks);
+    }
+    bubble.appendChild(meta);
+    row.appendChild(bubble);
+
+    if(m.reactions && Object.keys(m.reactions).length){
+      /** @type {Record<string, number>} */
+      const counts = {};
+      Object.values(m.reactions).forEach(/** @param {any} em */ em => { if(em) counts[em] = (counts[em] || 0) + 1; });
+      const rr = document.createElement("div");
+      rr.className = "react-row";
+      Object.entries(counts).forEach(/** @param {any} entry */ entry => {
+        const em = entry[0], cnt = entry[1];
+        const p = document.createElement("span");
+        p.className = "react-pill";
+        p.textContent = cnt > 1 ? `${em} ${cnt}` : em;
+        rr.appendChild(p);
+      });
+      row.appendChild(rr);
+    }
+
+    box.appendChild(row);
+  });
+
+  box.scrollTop = box.scrollHeight;
+}
+
+/** @param {any} payload */
+async function sendMessageToFirestore(payload){
+  if(!activeChatId) return;
+  const chatId = activeChatId;
+  const t = nowTime();
+  const data = {
+    senderPhone: currentUser.phone,
+    senderName: currentUser.name,
+    time: t,
+    createdAtMs: Date.now(),
+    replyTo: replyContext ? { ...replyContext } : null,
+    ...payload
+  };
+  cancelReply();
+  try{
+    await addDoc(collection(db, "chats", chatId, "messages"), data);
+    const preview = payload.type === "image" ? "📷 ছবি" : payload.type === "voice" ? `🎤 ভয়েস (${payload.duration || "0:03"})` : payload.text;
+    await setDoc(doc(db, "chats", chatId), {
+      lastMessage: `${currentUser.name}: ${preview}`,
+      lastTime: t,
+      updatedAtMs: Date.now()
+    }, { merge: true });
+    playPing();
+  }catch(/** @type {any} */ err){
+    alert("মেসেজ পাঠানো যায়নি (" + (err?.code || "Error") + ")।");
+  }
+}
+
+const msgInput = /** @type {HTMLInputElement} */ (document.getElementById("messageInput"));
+const sendOrMic = document.getElementById("btnSendOrMic");
+/** @param {boolean} isSend */
+function setSendBtnIcon(isSend){ if(sendOrMic) sendOrMic.innerHTML = isSend ? SVG_SEND : SVG_MIC; }
+
+msgInput?.addEventListener("input", () => setSendBtnIcon(Boolean(msgInput.value.trim())));
+msgInput?.addEventListener("keydown", /** @param {KeyboardEvent} e */ e => { if(e.key === "Enter" && msgInput.value.trim()) sendTextMessage(); });
+
+function sendTextMessage(){
+  const text = msgInput.value.trim();
+  if(!text) return;
+  msgInput.value = "";
+  setSendBtnIcon(false);
+  document.getElementById("emojiBar")?.classList.add("hidden");
+  document.getElementById("attachBar")?.classList.add("hidden");
+  sendMessageToFirestore({ type:"text", text });
+}
+sendOrMic?.addEventListener("click", () => {
+  if(msgInput.value.trim()) sendTextMessage();
+  else if(recInterval) stopVoiceRecording(true);
+  else startVoiceRecording();
+});
+
+document.getElementById("btnToggleEmoji")?.addEventListener("click", () => {
+  document.getElementById("attachBar")?.classList.add("hidden");
+  document.getElementById("emojiBar")?.classList.toggle("hidden");
+});
+document.querySelectorAll("#emojiBar button").forEach(/** @param {any} btn */ btn => {
+  btn.addEventListener("click", () => { msgInput.value += btn.textContent || ""; setSendBtnIcon(true); msgInput.focus(); });
+});
+document.getElementById("btnToggleAttach")?.addEventListener("click", () => {
+  document.getElementById("emojiBar")?.classList.add("hidden");
+  document.getElementById("attachBar")?.classList.toggle("hidden");
+});
+document.getElementById("btnPickImage")?.addEventListener("click", () => {
+  document.getElementById("attachBar")?.classList.add("hidden");
+  document.getElementById("imageInput")?.click();
+});
+document.getElementById("imageInput")?.addEventListener("change", /** @this {HTMLInputElement} */ function(){
+  const file = this.files && this.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = /** @param {any} ev */ ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = settings.lowData ? 380 : 520;
+      const qual = settings.lowData ? 0.50 : 0.68;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext("2d")?.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL("image/jpeg", qual);
+      if(compressed.length > 700000){ alert("ছবিটি বড়, আরও ছোট ছবি দিন।"); return; }
+      sendMessageToFirestore({ type:"image", mediaUrl:compressed, text:"ছবি" });
+    };
+    img.src = String(ev.target?.result || "");
+  };
+  reader.readAsDataURL(file);
+  this.value = "";
+});
+
+document.getElementById("btnShareLoc")?.addEventListener("click", () => {
+  document.getElementById("attachBar")?.classList.add("hidden");
+  sendMessageToFirestore({ type:"location", text:"📍 লাইভ লোকেশন (বাংলাদেশ)" });
+});
+document.getElementById("btnStartVoice")?.addEventListener("click", () => {
+  document.getElementById("attachBar")?.classList.add("hidden");
+  startVoiceRecording();
+});
+
+async function startVoiceRecording(){
+  if(recInterval) return;
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = /** @param {any} e */ e => { if(e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.start();
+
+    recSeconds = 0;
+    document.getElementById("textInputPill")?.classList.add("hidden");
+    document.getElementById("recordingPill")?.classList.remove("hidden");
+    const rt = document.getElementById("recTimer");
+    if(rt) rt.textContent = "0:00";
+    setSendBtnIcon(true);
+    recInterval = setInterval(() => {
+      recSeconds++;
+      if(rt) rt.textContent = `${Math.floor(recSeconds/60)}:${String(recSeconds%60).padStart(2,"0")}`;
+      if(recSeconds >= 35) stopVoiceRecording(true);
+    }, 1000);
+  }catch(err){
+    alert("ভয়েস নোট পাঠাতে মাইক্রোফোন পারমিশন এবং HTTPS লিংক প্রয়োজন।");
+  }
+}
+
+/** @param {boolean} send */
+function stopVoiceRecording(send){
+  if(!recInterval) return;
+  clearInterval(recInterval); recInterval = null;
+  document.getElementById("recordingPill")?.classList.add("hidden");
+  document.getElementById("textInputPill")?.classList.remove("hidden");
+  setSendBtnIcon(Boolean(msgInput.value.trim()));
+  const dur = `${String(Math.floor(recSeconds/60)).padStart(2,"0")}:${String(Math.max(1, recSeconds%60)).padStart(2,"0")}`;
+  if(mediaRecorder){
+    const recRef = mediaRecorder;
+    mediaRecorder = null;
+    recRef.onstop = () => {
+      recRef.stream.getTracks().forEach(/** @param {any} t */ t => t.stop());
+      if(!send || !audioChunks.length) return;
+      const blob = new Blob(audioChunks, { type: recRef.mimeType || "audio/webm" });
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const b64 = String(reader.result || "");
+        if(b64.length > 720000){ alert("ভয়েস নোটটি বড় হয়ে গেছে, ছোট করে পাঠান।"); return; }
+        sendMessageToFirestore({ type:"voice", text:"ভয়েস মেসেজ", duration:dur, audioUrl:b64 });
+      };
+      reader.readAsDataURL(blob);
+    };
+    if(recRef.state !== "inactive") recRef.stop();
+  }
+}
+document.getElementById("btnCancelRec")?.addEventListener("click", () => stopVoiceRecording(false));
+
+/** @param {any} msg */
+function openMsgOptions(msg){
+  selectedMsg = msg;
+  document.getElementById("btnMsgDelete")?.classList.toggle("hidden", msg.senderPhone !== currentUser.phone);
+  document.getElementById("msgActionModal")?.classList.add("open");
+}
+document.querySelectorAll("#reactPicker button").forEach(/** @param {any} btn */ btn => {
+  btn.addEventListener("click", async () => {
+    if(selectedMsg && activeChatId){
+      const em = btn.textContent;
+      const cur = selectedMsg.reactions || {};
+      const nextVal = cur[currentUser.phone] === em ? null : em;
+      await updateDoc(doc(db, "chats", activeChatId, "messages", selectedMsg.id), {
+        [`reactions.${currentUser.phone}`]: nextVal
+      }).catch(()=>{});
+    }
+    closeModal("msgActionModal");
+  });
+});
+document.getElementById("btnMsgReply")?.addEventListener("click", () => {
+  if(selectedMsg){
+    replyContext = {
+      sender: selectedMsg.senderPhone === currentUser.phone ? "আপনি" : (selectedMsg.senderName || "বন্ধু"),
+      text: selectedMsg.type === "image" ? "📷 ছবি" : selectedMsg.type === "voice" ? "🎤 ভয়েস মেসেজ" : selectedMsg.text
+    };
+    const rs = document.getElementById("replySender");
+    const rp = document.getElementById("replyPreview");
+    if(rs) rs.textContent = replyContext.sender;
+    if(rp) rp.textContent = replyContext.text;
+    document.getElementById("replyBar")?.classList.remove("hidden");
+    msgInput.focus();
+  }
+  closeModal("msgActionModal");
+});
+document.getElementById("btnMsgDelete")?.addEventListener("click", async () => {
+  if(selectedMsg && activeChatId){
+    await deleteDoc(doc(db, "chats", activeChatId, "messages", selectedMsg.id));
+  }
+  closeModal("msgActionModal");
+});
+function cancelReply(){ replyContext = null; document.getElementById("replyBar")?.classList.add("hidden"); }
+document.getElementById("btnCancelReply")?.addEventListener("click", cancelReply);
+
+/**
+ * @param {string} friendPhone
+ * @param {string} friendName
+ */
+async function startDM(friendPhone, friendName){
+  const norm = normalizePhone(friendPhone);
+  if(!norm || norm.length < 6){ alert("সঠিক মোবাইল নম্বর দিন।"); return; }
+  if(norm === currentUser.phone){ alert("আপনার নিজের নম্বর না দিয়ে বন্ধুর নম্বর দিন।"); return; }
+
+  const dmId = [currentUser.phone, norm].sort().join("__");
+  const dmDoc = {
+    id: dmId, isGroup: false,
+    members: [currentUser.phone, norm],
+    memberNames: { [currentUser.phone]: currentUser.name, [norm]: friendName || norm },
+    updatedAtMs: Date.now()
+  };
+  try{
+    await setDoc(doc(db, "chats", dmId), dmDoc, { merge: true });
+    if(!myChatsList.some(/** @param {any} c */ c => c.id === dmId)){ myChatsList.unshift(dmDoc); renderChats(); }
+    closeModal("newChatModal");
+    openChat(dmId);
+  }catch(/** @type {any} */ err){ alert("চ্যাট শুরু করা যায়নি: " + (err?.code || "Error")); }
+}
+
+function renderRegisteredUsers(){
+  const box = document.getElementById("registeredUsersList");
+  if(!box) return;
+  box.innerHTML = "";
+  if(!allUsers.length){
+    box.innerHTML = `<p style="font-size:12px;color:var(--muted);padding:8px 0">এখনো অন্য কেউ লগইন করেননি। উপরে নম্বর লিখে সরাসরি চ্যাট করতে পারেন!</p>`;
+    return;
+  }
+  allUsers.forEach(/** @param {any} u */ u => {
+    const item = document.createElement("div");
+    item.className = "user-pick-item";
+    const left = document.createElement("div");
+    const b = document.createElement("b");
+    b.style.cssText = "font-size:14px;display:block";
+    b.textContent = (isUserOnline(u) ? "🟢 " : "") + u.name;
+    const sm = document.createElement("small");
+    sm.style.cssText = "color:var(--muted);font-size:11.5px";
+    sm.textContent = u.phone;
+    left.append(b, sm);
+    const btn = document.createElement("span");
+    btn.style.cssText = "font-size:12px;color:var(--ocean-bright);font-weight:700";
+    btn.textContent = "চ্যাট →";
+    item.append(left, btn);
+    item.addEventListener("click", () => startDM(u.phone, u.name));
+    box.appendChild(item);
+  });
+}
+
+document.getElementById("btnRefreshUsers")?.addEventListener("click", async () => {
+  try{
+    const snap = await getDocs(query(collection(db, "users"), limit(40)));
+    allUsers = snap.docs.map(/** @param {any} d */ d => d.data()).filter(/** @param {any} u */ u => u.phone !== currentUser.phone);
+    renderRegisteredUsers(); renderStoriesBar();
+  }catch(err){ alert("রিফ্রেশ করা যায়নি।"); }
+});
+
+document.getElementById("fabBtn")?.addEventListener("click", () => {
+  renderRegisteredUsers();
+  document.getElementById("newChatModal")?.classList.add("open");
+});
+document.getElementById("btnCreateChat")?.addEventListener("click", () => {
+  const pEl = /** @type {HTMLInputElement} */ (document.getElementById("newChatPhone"));
+  const nEl = /** @type {HTMLInputElement} */ (document.getElementById("newChatName"));
+  const p = pEl.value.trim();
+  const n = nEl.value.trim();
+  if(!p){ alert("বন্ধুর নম্বর দিন।"); return; }
+  startDM(p, n).then(() => { pEl.value = ""; nEl.value = ""; });
+});
+
+document.getElementById("btnOpenGroupTop")?.addEventListener("click", () => {
+  const box = document.getElementById("groupMembersPick");
+  if(!box) return;
+  box.innerHTML = "";
+  if(!allUsers.length){
+    box.innerHTML = `<p style="font-size:12px;color:var(--muted)">অন্য ইউজাররা অ্যাপে ঢুকলে এখানে লিস্ট দেখা যাবে।</p>`;
+  } else {
+    allUsers.forEach(/** @param {any} u */ u => {
+      const lbl = document.createElement("label");
+      lbl.style.cssText = "display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:13.5px;cursor:pointer";
+      const chk = document.createElement("input");
+      chk.type = "checkbox"; chk.value = u.phone; chk.checked = true;
+      lbl.append(chk, document.createTextNode(`${u.name} (${u.phone})`));
+      box.appendChild(lbl);
+    });
+  }
+  document.getElementById("newGroupModal")?.classList.add("open");
+});
+
+document.getElementById("btnCreateGroup")?.addEventListener("click", async () => {
+  const grpEl = /** @type {HTMLInputElement} */ (document.getElementById("newGroupName"));
+  const name = grpEl.value.trim();
+  if(!name){ alert("গ্রুপের নাম লিখুন।"); return; }
+  const picked = [...document.querySelectorAll("#groupMembersPick input:checked")].map(/** @param {any} i */ i => i.value);
+  const members = [...new Set([currentUser.phone, ...picked])];
+  const grpId = "grp_" + Date.now();
+  const grpDoc = {
+    id: grpId, name, isGroup: true, members,
+    lastMessage: `${currentUser.name} গ্রুপ তৈরি করেছেন`,
+    lastTime: nowTime(), updatedAtMs: Date.now()
+  };
+  await setDoc(doc(db, "chats", grpId), grpDoc);
+  myChatsList.unshift(grpDoc);
+  renderChats();
+  grpEl.value = "";
+  closeModal("newGroupModal");
+  openChat(grpId);
+});
+
+function renderStatuses(){
+  const list = document.getElementById("statusList");
+  if(!list) return;
+  list.innerHTML = "";
+  const mine = liveStatuses.find(/** @param {any} s */ s => s.phone === currentUser.phone);
+  const sub = document.getElementById("myStatusSub");
+  if(sub) sub.textContent = mine ? mine.text : "নতুন স্ট্যাটাস শেয়ার করতে ট্যাপ করুন";
+  if(!liveStatuses.length){ list.innerHTML = `<p style="font-size:13px;color:var(--muted)">এখনো কোনো স্ট্যাটাস নেই।</p>`; return; }
+  liveStatuses.forEach(/** @param {any} st */ st => {
+    const row = document.createElement("div"); row.className = "chat-row"; row.style.padding = "10px 2px";
+    const av = document.createElement("div"); av.className = "avatar"; av.style.background = pickGrad(st.name || "S");
+    av.textContent = (st.name?.[0] || "S").toUpperCase();
+    const info = document.createElement("div"); info.className = "chat-info";
+    const h3 = document.createElement("h3"); h3.textContent = st.phone === currentUser.phone ? "আমার স্ট্যাটাস" : st.name;
+    const p = document.createElement("p"); p.className = "chat-preview"; p.textContent = st.time || "এইমাত্র";
+    info.append(h3, p); row.append(av, info);
+    row.addEventListener("click", () => viewStatus(st));
+    list.appendChild(row);
+  });
+}
+/** @param {any} st */
+function viewStatus(st){
+  const viewer = document.getElementById("statusViewer");
+  if(!viewer) return;
+  viewer.style.background = st.bg || "linear-gradient(135deg,#0f4c75,#3282b8)";
+  viewer.style.display = "flex";
+  const va = document.getElementById("viewerAvatar");
+  const vn = document.getElementById("viewerName");
+  const vt = document.getElementById("viewerTime");
+  const vtxt = document.getElementById("viewerText");
+  if(va) va.textContent = (st.name?.[0] || "S").toUpperCase();
+  if(vn) vn.textContent = st.phone === currentUser.phone ? "আমার স্ট্যাটাস" : st.name;
+  if(vt) vt.textContent = st.time || "";
+  if(vtxt) vtxt.textContent = st.text;
+  const bar = document.getElementById("statusProgress");
+  if(bar){
+    bar.style.transition = "none"; bar.style.width = "0%";
+    setTimeout(() => { bar.style.transition = "width 4s linear"; bar.style.width = "100%"; }, 30);
+  }
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(closeStatusViewer, 4100);
+}
+function closeStatusViewer(){
+  clearTimeout(statusTimer);
+  const v = document.getElementById("statusViewer");
+  if(v) v.style.display = "none";
+}
+document.getElementById("btnCloseViewer")?.addEventListener("click", closeStatusViewer);
+document.getElementById("btnAddStatus")?.addEventListener("click", () => document.getElementById("statusModal")?.classList.add("open"));
+document.getElementById("btnNewStatusQuick")?.addEventListener("click", () => document.getElementById("statusModal")?.classList.add("open"));
+document.querySelectorAll("#statusColorPick button").forEach(/** @param {any} btn */ btn => {
+  btn.addEventListener("click", () => {
+    selectedStatusColor = btn.dataset.bg || selectedStatusColor;
+    document.querySelectorAll("#statusColorPick button").forEach(/** @param {any} b */ b => { b.style.border = b === btn ? "2px solid #fff" : "none"; });
+  });
+});
+document.getElementById("btnPostStatus")?.addEventListener("click", async () => {
+  const input = /** @type {HTMLTextAreaElement} */ (document.getElementById("statusTextInput"));
+  const txt = input.value.trim();
+  if(!txt) return;
+  await addDoc(collection(db, "statuses"), {
+    phone: currentUser.phone, name: currentUser.name, text: txt,
+    bg: selectedStatusColor, time: nowTime(), createdAtMs: Date.now()
+  });
+  input.value = "";
+  closeModal("statusModal");
+  switchPage("status");
+});
+
+/* WEBRTC LIVE AUDIO & VIDEO CALLING */
+function resetCallUI(){
+  clearInterval(callTimer); callTimer = null;
+  stopRingtone();
+  isMicMuted = false; isCamOff = false;
+  document.getElementById("btnCallMute")?.classList.remove("active");
+  document.getElementById("btnCallCam")?.classList.remove("active");
+  const rv = /** @type {HTMLVideoElement|null} */ (document.getElementById("remoteVideo"));
+  const lv = /** @type {HTMLVideoElement|null} */ (document.getElementById("localVideo"));
+  if(rv) rv.srcObject = null;
+  if(lv){ lv.srcObject = null; lv.style.display = "none"; }
+  document.getElementById("callInfoLayer")?.classList.remove("hidden");
+  const cm = document.getElementById("callModal");
+  if(cm) cm.style.display = "none";
+}
+function cleanupCallResources(){
+  if(unsubCallDoc){ unsubCallDoc(); unsubCallDoc = null; }
+  if(unsubCandidates){ unsubCandidates(); unsubCandidates = null; }
+  if(localStream){ localStream.getTracks().forEach(/** @param {any} t */ t => t.stop()); localStream = null; }
+  if(pc){ try{ pc.close(); }catch(e){} pc = null; }
+  remoteStream = null; activeCallDocRef = null;
+  resetCallUI();
+}
+/**
+ * @param {string} name
+ * @param {string} type
+ * @param {string} statusMsg
+ */
+function setupCallScreen(name, type, statusMsg){
+  const rv = document.getElementById("remoteVideo");
+  const lv = document.getElementById("localVideo");
+  const camBtn = document.getElementById("btnCallCam");
+  const lbl = document.getElementById("callTypeLabel");
+  const av = document.getElementById("callAvatar");
+  const cn = document.getElementById("callContactName");
+  const st = document.getElementById("callStatusText");
+  if(lbl) lbl.textContent = type === "video" ? "HR ভিডিও কল" : "HR ভয়েস কল";
+  if(av) av.textContent = (name[0] || "H").toUpperCase();
+  if(cn) cn.textContent = name;
+  if(st) st.textContent = statusMsg;
+  if(type === "video"){
+    rv?.classList.remove("audio-only");
+    if(lv) lv.style.display = "block";
+    camBtn?.classList.remove("hidden");
+  } else {
+    rv?.classList.add("audio-only");
+    if(lv) lv.style.display = "none";
+    camBtn?.classList.add("hidden");
+  }
+  const cm = document.getElementById("callModal");
+  if(cm) cm.style.display = "flex";
+}
+function startCallTimer(){
+  clearInterval(callTimer);
+  let secs = 0;
+  const st = document.getElementById("callStatusText");
+  callTimer = setInterval(() => {
+    secs++;
+    if(st) st.textContent = `${String(Math.floor(secs/60)).padStart(2,"0")}:${String(secs%60).padStart(2,"0")}`;
+  }, 1000);
+}
+/**
+ * @param {string} name
+ * @param {string} type
+ * @param {string} dir
+ */
+function logCall(name, type, dir){
+  callHistory.unshift({ name, type, dir, time: nowTime() });
+  saveJSON("hr_calls_v1", callHistory.slice(0, 20));
+  renderCalls();
+}
+
+/** @param {string} type */
+async function startLiveCall(type){
+  const chat = getCombinedChats().find(/** @param {any} c */ c => c.id === activeChatId);
+  if(!chat || chat.isGroup){ alert("ব্যক্তিগত চ্যাটে গিয়ে অডিও বা ভিডিও কল দিন।"); return; }
+  const calleePhone = (chat.members || []).find(/** @param {string} p */ p => p !== currentUser.phone);
+  const calleeName = getChatDisplayName(chat);
+  try{
+    localStream = await navigator.mediaDevices.getUserMedia({ audio:true, video: type === "video" ? { facingMode:"user" } : false });
+  }catch(err){
+    alert("ক্যামেরা বা মাইক্রোফোন পারমিশন দিন (HTTPS লিংক প্রয়োজন)।"); return;
+  }
+  setupCallScreen(calleeName, type, "রিং হচ্ছে...");
+  const lv = /** @type {HTMLVideoElement} */ (document.getElementById("localVideo"));
+  const rv = /** @type {HTMLVideoElement} */ (document.getElementById("remoteVideo"));
+  if(lv) lv.srcObject = localStream;
+  pc = new RTCPeerConnection(RTC_CONFIG);
+  remoteStream = new MediaStream();
+  if(rv) rv.srcObject = remoteStream;
+  localStream.getTracks().forEach(/** @param {any} t */ t => pc.addTrack(t, localStream));
+  pc.ontrack = /** @param {any} e */ e => {
+    e.streams[0].getTracks().forEach(/** @param {any} t */ t => remoteStream.addTrack(t));
+    if(type === "video") document.getElementById("callInfoLayer")?.classList.add("hidden");
+  };
+
+  const callDocRef = doc(collection(db, "calls"));
+  activeCallDocRef = callDocRef;
+  /** @type {any[]} */
+  const pending = [];
+  pc.onicecandidate = /** @param {any} e */ e => { if(e.candidate) addDoc(collection(callDocRef, "callerCandidates"), e.candidate.toJSON()).catch(()=>{}); };
+
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  await setDoc(callDocRef, {
+    callerPhone: currentUser.phone, callerName: currentUser.name,
+    calleePhone, calleeName, type, status: "ringing",
+    offer: { type: offer.type, sdp: offer.sdp }, createdAtMs: Date.now()
+  });
+  logCall(calleeName, type, "আউটগোয়িং");
+
+  unsubCallDoc = onSnapshot(callDocRef, /** @param {any} snap */ async snap => {
+    const d = snap.data();
+    if(!d || !pc) return;
+    if(d.answer && !pc.currentRemoteDescription){
+      await pc.setRemoteDescription(new RTCSessionDescription(d.answer));
+      while(pending.length) await pc.addIceCandidate(pending.shift()).catch(()=>{});
+      startCallTimer();
+    }
+    if(d.status === "rejected"){
+      const st = document.getElementById("callStatusText");
+      if(st) st.textContent = "কল কেটে দিয়েছেন";
+      setTimeout(cleanupCallResources, 1200);
+    } else if(d.status === "ended") cleanupCallResources();
+  });
+  unsubCandidates = onSnapshot(collection(callDocRef, "calleeCandidates"), /** @param {any} snap */ snap => {
+    snap.docChanges().forEach(/** @param {any} ch */ ch => {
+      if(ch.type === "added" && pc){
+        const cand = new RTCIceCandidate(ch.doc.data());
+        if(pc.remoteDescription) pc.addIceCandidate(cand).catch(()=>{});
+        else pending.push(cand);
+      }
+    });
+  });
+}
+
+function listenForIncomingCalls(){
+  if(unsubIncomingCalls) unsubIncomingCalls();
+  unsubIncomingCalls = onSnapshot(
+    query(collection(db, "calls"), where("calleePhone", "==", currentUser.phone)),
+    /** @param {any} snap */ snap => {
+      if(activeCallDocRef || incomingCallDocRef) return;
+      const now = Date.now();
+      const ringDoc = snap.docs.find(/** @param {any} d */ d => {
+        const data = d.data();
+        return data.status === "ringing" && (now - (data.createdAtMs || 0) < 60000);
+      });
+      if(!ringDoc) return;
+      const data = ringDoc.data();
+      incomingCallDocRef = ringDoc.ref;
+      incomingOfferData = data;
+      const ict = document.getElementById("incCallType");
+      const ica = document.getElementById("incCallAvatar");
+      const icn = document.getElementById("incCallName");
+      const icm = document.getElementById("incomingCallModal");
+      if(ict) ict.textContent = data.type === "video" ? "ইনকামিং ভিডিও কল..." : "ইনকামিং অডিও কল...";
+      if(ica) ica.textContent = (data.callerName?.[0] || "H").toUpperCase();
+      if(icn) icn.textContent = data.callerName || data.callerPhone;
+      if(icm) icm.style.display = "flex";
+      startRingtone();
+
+      const watch = onSnapshot(incomingCallDocRef, /** @param {any} s */ s => {
+        const d = s.data();
+        if(!d || d.status !== "ringing"){
+          watch();
+          if(incomingCallDocRef && incomingCallDocRef.id === ringDoc.id && !activeCallDocRef){
+            stopRingtone();
+            if(icm) icm.style.display = "none";
+            incomingCallDocRef = null; incomingOfferData = null;
+          }
+        }
+      });
+    }
+  );
+}
+
+document.getElementById("btnIncReject")?.addEventListener("click", async () => {
+  stopRingtone();
+  const icm = document.getElementById("incomingCallModal");
+  if(icm) icm.style.display = "none";
+  if(incomingCallDocRef){
+    await updateDoc(incomingCallDocRef, { status: "rejected" }).catch(()=>{});
+    incomingCallDocRef = null; incomingOfferData = null;
+  }
+});
+document.getElementById("btnIncAccept")?.addEventListener("click", async () => {
+  stopRingtone();
+  const icm = document.getElementById("incomingCallModal");
+  if(icm) icm.style.display = "none";
+  if(!incomingCallDocRef || !incomingOfferData) return;
+  const callDocRef = incomingCallDocRef, data = incomingOfferData;
+  incomingCallDocRef = null; incomingOfferData = null;
+
+  try{
+    localStream = await navigator.mediaDevices.getUserMedia({ audio:true, video: data.type === "video" ? { facingMode:"user" } : false });
+  }catch(err){
+    alert("পারমিশন না থাকায় কল ধরা যায়নি।");
+    await updateDoc(callDocRef, { status: "rejected" }).catch(()=>{});
+    return;
+  }
+  activeCallDocRef = callDocRef;
+  setupCallScreen(data.callerName || data.callerPhone, data.type, "সংযুক্ত হচ্ছে...");
+  const lv = /** @type {HTMLVideoElement} */ (document.getElementById("localVideo"));
+  const rv = /** @type {HTMLVideoElement} */ (document.getElementById("remoteVideo"));
+  if(lv) lv.srcObject = localStream;
+
+  pc = new RTCPeerConnection(RTC_CONFIG);
+  remoteStream = new MediaStream();
+  if(rv) rv.srcObject = remoteStream;
+  localStream.getTracks().forEach(/** @param {any} t */ t => pc.addTrack(t, localStream));
+  pc.ontrack = /** @param {any} e */ e => {
+    e.streams[0].getTracks().forEach(/** @param {any} t */ t => remoteStream.addTrack(t));
+    if(data.type === "video") document.getElementById("callInfoLayer")?.classList.add("hidden");
+  };
+  pc.onicecandidate = /** @param {any} e */ e => { if(e.candidate) addDoc(collection(callDocRef, "calleeCandidates"), e.candidate.toJSON()).catch(()=>{}); };
+
+  await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
+  const answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  await updateDoc(callDocRef, { answer: { type: answer.type, sdp: answer.sdp }, status: "answered" });
+  logCall(data.callerName || data.callerPhone, data.type, "ইনকামিং");
+  startCallTimer();
+
+  unsubCandidates = onSnapshot(collection(callDocRef, "callerCandidates"), /** @param {any} snap */ snap => {
+    snap.docChanges().forEach(/** @param {any} ch */ ch => { if(ch.type === "added" && pc) pc.addIceCandidate(new RTCIceCandidate(ch.doc.data())).catch(()=>{}); });
+  });
+  unsubCallDoc = onSnapshot(callDocRef, /** @param {any} snap */ snap => {
+    const d = snap.data();
+    if(!d || d.status === "ended") cleanupCallResources();
+  });
+});
+
+async function hangUpCall(){
+  const ref = activeCallDocRef;
+  cleanupCallResources();
+  if(ref) await updateDoc(ref, { status: "ended" }).catch(()=>{});
+}
+document.getElementById("btnVoiceCall")?.addEventListener("click", () => startLiveCall("audio"));
+document.getElementById("btnVideoCall")?.addEventListener("click", () => startLiveCall("video"));
+document.getElementById("btnCallEnd")?.addEventListener("click", hangUpCall);
+document.getElementById("btnCallMute")?.addEventListener("click", /** @this {HTMLElement} */ function(){
+  if(!localStream) return; isMicMuted = !isMicMuted;
+  localStream.getAudioTracks().forEach(/** @param {any} t */ t => { t.enabled = !isMicMuted; });
+  this.classList.toggle("active", isMicMuted);
+});
+document.getElementById("btnCallCam")?.addEventListener("click", /** @this {HTMLElement} */ function(){
+  if(!localStream) return; isCamOff = !isCamOff;
+  localStream.getVideoTracks().forEach(/** @param {any} t */ t => { t.enabled = !isCamOff; });
+  this.classList.toggle("active", isCamOff);
+});
+
+function renderCalls(){
+  const list = document.getElementById("callList");
+  if(!list) return;
+  list.innerHTML = "";
+  if(!callHistory.length){ list.innerHTML = `<p style="font-size:13px;color:var(--muted)">এখনো কোনো কল হিস্ট্রি নেই।</p>`; return; }
+  callHistory.forEach(/** @param {any} c */ c => {
+    const card = document.createElement("div"); card.className = "chat-row"; card.style.padding = "11px 4px";
+    const av = document.createElement("div"); av.className = "avatar"; av.style.background = pickGrad(c.name || "C");
+    av.textContent = (c.name?.[0] || "C").toUpperCase();
+    const info = document.createElement("div"); info.className = "chat-info";
+    const h3 = document.createElement("h3"); h3.textContent = c.name;
+    const p = document.createElement("p"); p.className = "chat-preview";
+    p.textContent = `${c.type === "video" ? "📹 ভিডিও" : "📞 অডিও"} · ${c.dir} · ${c.time}`;
+    info.append(h3, p); card.append(av, info); list.appendChild(card);
+  });
+}
+
+document.getElementById("btnEditProfile")?.addEventListener("click", () => {
+  (/** @type {HTMLInputElement} */ (document.getElementById("editNameInput"))).value = currentUser.name;
+  (/** @type {HTMLInputElement} */ (document.getElementById("editAboutInput"))).value = currentUser.about || "";
+  document.getElementById("profileModal")?.classList.add("open");
+});
+document.getElementById("btnSaveProfile")?.addEventListener("click", async () => {
+  const n = (/** @type {HTMLInputElement} */ (document.getElementById("editNameInput"))).value.trim();
+  const a = (/** @type {HTMLInputElement} */ (document.getElementById("editAboutInput"))).value.trim();
+  if(n) currentUser.name = n;
+  currentUser.about = a || "HR CHAT • Connect Bangladesh";
+  saveJSON(LOCAL_KEY, currentUser);
+  updateProfileUI();
+  closeModal("profileModal");
+  await setDoc(doc(db, "users", currentUser.phone), { name: currentUser.name, about: currentUser.about }, { merge: true });
+});
+document.getElementById("toggleSound")?.addEventListener("click", () => {
+  settings.sound = !settings.sound; saveJSON("hr_settings_v1", settings); updateProfileUI();
+});
+document.getElementById("toggleLowData")?.addEventListener("click", () => {
+  settings.lowData = !settings.lowData; saveJSON("hr_settings_v1", settings); updateProfileUI();
+});
+document.getElementById("btnLogout")?.addEventListener("click", async () => {
+  if(confirm("লগ আউট করতে চান?")){
+    await updatePresence(false);
+    hangUpCall();
+    detachListeners();
+    currentUser = null;
+    saveJSON(LOCAL_KEY, null);
+    startAppSession();
+  }
+});
+
+/** @param {string} id */
+function closeModal(id){ document.getElementById(id)?.classList.remove("open"); }
+document.querySelectorAll("[data-close]").forEach(/** @param {any} btn */ btn => {
+  btn.addEventListener("click", () => closeModal(btn.dataset.close));
+});
+
+startAppSession();
+</script>
+</body>
+</html>
